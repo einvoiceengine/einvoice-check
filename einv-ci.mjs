@@ -3,7 +3,7 @@
 // reports regressions against a baseline. Node 18+, no dependencies.
 //
 //   node einv-ci.mjs <folder> [options]
-//     --rules <version>          rule set to validate with (default: latest; pin e.g. 2026-11)
+//     --rules <version>          rule set to validate with (default: latest; pin e.g. 2026-12)
 //     --baseline <file>          known results; only NEW failures fail the build
 //     --update-baseline          write the current results to the baseline file and pass
 //     --compare-rules <version>  also validate with another rule set and report every file whose result changes
@@ -35,8 +35,8 @@ const baselineFile = opt("baseline");
 const failOn = opt("fail-on", "error");
 const testSet = opt("test-set");
 if ((testSet ? !/^[0-9a-f-]{36}$/i.test(testSet) : !folder || !existsSync(folder)) || !key) {
-  console.error("usage: EINV_KEY=… node einv-ci.mjs <folder> [--rules 2026-11] [--baseline file] [--compare-rules latest] [--report file] [--summary file]");
-  console.error("       EINV_KEY=… node einv-ci.mjs --test-set <id> [--rules 2026-11] [--compare-rules latest] [--report file] [--summary file]");
+  console.error("usage: EINV_KEY=… node einv-ci.mjs <folder> [--rules 2026-12] [--baseline file] [--compare-rules latest] [--report file] [--summary file]");
+  console.error("       EINV_KEY=… node einv-ci.mjs --test-set <id> [--rules 2026-12] [--compare-rules latest] [--report file] [--summary file]");
   process.exit(2);
 }
 

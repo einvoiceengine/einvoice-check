@@ -1,6 +1,6 @@
-name: E-Invoicing API invoice check
+name: EInvoiceEngine invoice check
 description: Validate generated e-invoices with the official EN 16931, XRechnung, Peppol, Factur-X, Facturae and KSeF rules
-author: E-Invoicing API (einvoiceengine.com)
+author: EInvoiceEngine (einvoiceengine.com)
 branding:
   icon: check-square
   color: blue
@@ -13,7 +13,7 @@ inputs:
     description: Id of a test set stored in your account; runs it on the server (expectations and run history are kept there) instead of checking a folder
     default: ""
   rules:
-    description: Rule set version to pin (e.g. 2026-11), or latest
+    description: Rule set version to pin (e.g. 2026-12), or latest
     default: latest
   baseline:
     description: Baseline file; when present only new failures fail the build

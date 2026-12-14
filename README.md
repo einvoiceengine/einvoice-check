@@ -1,6 +1,6 @@
-# E-Invoicing API invoice check
+# EInvoiceEngine invoice check
 
-GitHub Action that validates the e-invoices your software generates — XRechnung, EN 16931 (UBL/CII), Peppol BIS, ZUGFeRD / Factur-X (XML or PDF), Facturae and KSeF FA(3) — with their official rule sets through the [E-Invoicing API](https://einvoiceengine.com), on every push and pull request. Validity is decided by the official rules, never by an AI model.
+GitHub Action that validates the e-invoices your software generates — XRechnung, EN 16931 (UBL/CII), Peppol BIS, ZUGFeRD / Factur-X (XML or PDF), Facturae and KSeF FA(3) — with their official rule sets through [EInvoiceEngine](https://einvoiceengine.com), on every push and pull request. Validity is decided by the official rules, never by an AI model.
 
 ## Usage
 
@@ -18,7 +18,7 @@ jobs:
       - uses: einvoiceengine/einvoice-check@v1
         with:
           folder: out/invoices
-          rules: 2026-11              # pin a rule set for reproducible builds
+          rules: 2026-12              # pin a rule set for reproducible builds
           baseline: einv-baseline.json
         env:
           EINV_KEY: ${{ secrets.EINV_TEST_KEY }}
@@ -32,7 +32,7 @@ Create a key with the scopes `ci` and `validate` at https://einvoiceengine.com/d
 |---|---|---|
 | `folder` | — | folder with the generated invoices (not needed with `test-set`) |
 | `test-set` | | id of a test set stored in your account (dashboard → Test sets); runs it on the server against each document's expected result and the previous run, instead of checking a folder |
-| `rules` | `latest` | rule set version to pin, e.g. `2026-11` |
+| `rules` | `latest` | rule set version to pin, e.g. `2026-12` |
 | `baseline` | | baseline file; when it exists only new failures fail the build. Create it once with `node einv-ci.mjs <folder> --baseline einv-baseline.json --update-baseline` |
 | `compare-rules` | | also validate with this rule set and list files whose result would change |
 | `comment` | `true` | post the summary as a pull request comment |
